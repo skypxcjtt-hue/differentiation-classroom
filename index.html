@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一元函数微分学互动课程。从定义和公式出发，跟着分步讲解推导，在可选例题与复练中理解导数、微分、中值定理、泰勒公式和导数应用。">
+<title>一元微分课堂 · 微积分交互课程</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172439;
+    --muted: #4d6079;
+    --line: #dce4ee;
+    --paper: #fff;
+    --page: #f5f7fb;
+    --soft: #f0f4fa;
+    --blue: #3047a7;
+    --blue-soft: #e8eeff;
+    --night: #142944;
+    --night-card: #203759;
+    --lime: #e2f295;
+    --teal: #116d58;
+    --warm: #a05b25;
+    --red: #9c3a2e;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.67; }
+  a { color: inherit; }
+  button, select { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #627cf0; outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p, figure { margin: 0; }
+  h2 { font-size: clamp(1.42rem, 3.6vw, 2.12rem); letter-spacing: -.035em; line-height: 1.24; }
+  h3 { font-size: 1.12rem; line-height: 1.4; }
+  .math { font-family: Cambria, Georgia, "Songti SC", "Noto Serif CJK SC", serif; }
+  .muted { color: var(--muted); }
+  .width { width: min(1360px, calc(100% - 64px)); margin-inline: auto; }
+  .skip { position: fixed; z-index: 10; top: -100px; left: 20px; padding: .6rem 1rem; background: white; }
+  .skip:focus { top: 10px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top { position: sticky; top: 0; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top .width { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-size: 1.02rem; font-weight: 780; white-space: nowrap; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--blue); color: white; font: italic 700 22px/1 Georgia, serif; }
+  .course-progress { color: var(--muted); font-size: .91rem; white-space: nowrap; }
+  .layout { display: grid; grid-template-columns: 238px minmax(0, 1fr); align-items: start; gap: 27px; padding-block: 24px 38px; }
+  .sidebar { position: sticky; top: 86px; max-height: calc(100dvh - 104px); overflow: auto; padding: 12px 9px 14px; background: white; border: 1px solid var(--line); border-radius: 15px; }
+  .sidebar nav { display: grid; gap: 1px; }
+  .sidebar a { display: block; padding: .46em .58em; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: .93rem; line-height: 1.46; }
+  .sidebar a:hover { color: var(--blue); background: var(--soft); }
+  .sidebar a[aria-current="page"] { color: #243a91; background: var(--blue-soft); font-weight: 740; }
+  .sidebar-title { padding: .57em .58em .16em; margin-top: .32em; color: var(--ink); font-size: .92rem; font-weight: 750; }
+  .nav-index { display: inline-block; width: 2em; margin-right: .15em; color: #576b88; font-size: .88em; font-variant-numeric: tabular-nums; }
+  .mobile-nav { display: none; }
+  #main, #main h1, .lesson-section { scroll-margin-top: 80px; }
+  .hero { background: var(--night); color: white; border-radius: 22px; padding: clamp(23px, 5vw, 51px); }
+  .overview-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(245px, .9fr); align-items: center; gap: clamp(20px, 4vw, 48px); }
+  .eyebrow { font-size: .9rem; font-weight: 720; color: var(--blue); margin-bottom: 5px; }
+  .hero .eyebrow { color: var(--lime); }
+  .hero h1 { color: white; font-size: clamp(2.1rem, 5.7vw, 4.03rem); line-height: 1.14; letter-spacing: -.055em; }
+  .lesson-hero h1 { font-size: clamp(1.9rem, 4.7vw, 3.2rem); }
+  .hero-copy { color: #e0e8f6; font-size: clamp(1rem, 2vw, 1.17rem); margin-top: 13px; max-width: 42em; }
+  .hero .actions { margin-top: 17px; }
+  .hero-note { background: var(--night-card); padding: clamp(16px, 3vw, 24px); border: 1px solid #58708e; border-radius: 14px; }
+  .hero-note h2 { color: #e4edf9; font-size: 1rem; font-weight: 680; letter-spacing: 0; }
+  .hero-note .math { color: var(--lime); font-size: clamp(1.4rem, 3.1vw, 2.12rem); margin-block: .25em; }
+  .hero-note p:last-child { color: #d0dff1; font-size: .93rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: 9px; padding: .48em .91em; text-decoration: none; font-weight: 710; }
+  .primary { color: white; background: var(--blue); }
+  .primary:hover { background: #213681; }
+  .secondary { color: var(--blue); background: white; border-color: #bdcaea; }
+  .secondary:hover { background: var(--blue-soft); }
+  .hero .primary { color: var(--night); background: var(--lime); }
+  .hero .primary:hover { background: #efffbb; }
+  .hero .secondary { color: white; background: transparent; border-color: #8495b2; }
+  .hero .secondary:hover { background: var(--night-card); }
+  .primary:disabled { color: #596b86; background: #e7ecf4; cursor: default; }
+  .lesson-section { margin-top: 27px; }
+  .section-heading { margin-bottom: 12px; }
+  .section-heading p { color: var(--muted); margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .course-card, .panel { background: white; border: 1px solid var(--line); border-radius: 15px; }
+  .course-card { display: grid; align-content: start; gap: 5px; padding: 14px 15px; text-decoration: none; }
+  .course-card:hover { border-color: #adbeee; background: #fbfcff; }
+  .course-card h3 { font-size: 1.03rem; }
+  .course-card p { color: var(--muted); font-size: .91rem; }
+  .card-progress { color: var(--teal); font-size: .88rem; padding-top: 2px; }
+  .formula-panel { padding: clamp(15px, 3.4vw, 25px); }
+  .formula-lines { display: grid; gap: 5px; padding: 12px 15px; border-radius: 10px; background: var(--blue-soft); color: #243b92; font-size: clamp(1.08rem, 2.65vw, 1.54rem); line-height: 1.55; overflow-wrap: anywhere; }
+  .formula-panel > p { margin-top: 11px; color: var(--muted); }
+  .formula-term { white-space: nowrap; display: inline-flex; align-items: center; gap: .16em; margin-right: .12em; }
+  .fraction { display: inline-grid; text-align: center; line-height: 1.05; font-size: .84em; }
+  .fraction span:first-child { border-bottom: 1px solid currentColor; padding: .05em .14em .12em; }
+  .fraction span:last-child { padding-top: .09em; }
+  .split { display: grid; grid-template-columns: minmax(165px, .33fr) minmax(0,1fr); overflow: hidden; }
+  .guide-controls { display: grid; gap: 5px; align-content: start; padding: 12px; background: var(--soft); border-right: 1px solid var(--line); }
+  .guide-body { display: grid; gap: 8px; align-content: start; padding: clamp(16px, 3.4vw, 26px); min-height: 165px; }
+  .guide-body p { color: var(--muted); }
+  .guide-body .actions { margin-top: 5px; }
+  .guide-controls button, .tabs button, .quiz-nav button { border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); min-height: 44px; }
+  .guide-controls button { text-align: left; padding: .42em .58em; }
+  .guide-controls button:hover, .tabs button:hover, .quiz-nav button:hover { background: #f0f3ff; }
+  .guide-controls button[aria-pressed="true"], .tabs button[aria-selected="true"], .quiz-nav button[aria-current="step"] { color: #243b91; border-color: #becbeb; background: var(--blue-soft); font-weight: 730; }
+  .examples-panel { overflow: hidden; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 9px 13px; border-bottom: 1px solid var(--line); background: var(--soft); }
+  .tabs button, .quiz-nav button { padding: .43em .66em; }
+  .worked { display: grid; gap: 11px; padding: clamp(15px, 3.5vw, 23px); }
+  .worked-columns { display: grid; gap: 18px; }
+  .worked-columns.graph-on { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+  .worked h3 { margin: 0 0 8px; }
+  .worked ol { padding-left: 1.45em; margin: 0; color: var(--muted); }
+  .worked li { padding-left: .12em; margin-block: .27em; }
+  .worked-result { margin-top: 11px; padding: 9px 11px; border-radius: 8px; background: #edf5ff; color: #263c88; }
+  .chart { align-self: start; min-width: 0; border: 1px solid #e0e7f0; border-radius: 10px; background: #f8faff; padding: 9px; }
+  .chart canvas { display: block; width: 100%; height: 152px; }
+  .chart figcaption { color: var(--muted); margin-top: 6px; font-size: .88rem; }
+  .legend-lines { display: flex; gap: 5px 12px; flex-wrap: wrap; margin-top: 4px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-line { width: 17px; height: 0; border-top: 2px solid var(--curve-color); }
+  .legend-line.dashed { border-top-style: dashed; }
+  .quiz { padding: clamp(15px, 3.5vw, 25px); }
+  .quiz-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .quiz-nav { display: flex; flex-wrap: wrap; gap: 3px; }
+  .lesson-progress { color: var(--muted); font-size: .91rem; }
+  .quiz h3 { margin-top: 13px; }
+  .choices { margin: 11px 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+  .choice { display: flex; align-items: center; min-height: 46px; gap: 6px; text-align: left; color: var(--ink); background: #fff; padding: .4em .57em; border-radius: 8px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .choice:hover { border-color: #a0b0da; }
+  .choice[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+  .choice[data-result="correct"] { border-color: var(--teal); background: #e8f6f0; }
+  .choice[data-result="wrong"] { border-color: var(--red); background: #fff1ee; }
+  .choice-letter { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--soft); font-size: .82rem; font-weight: 730; }
+  .quiz-feedback { margin-top: 9px; }
+  .quiz-feedback:empty { margin-top: 0; }
+  .quiz-feedback[data-state="correct"] { color: var(--teal); }
+  .quiz-feedback[data-state="wrong"] { color: var(--red); }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; }
+  .lesson-nav a { color: var(--blue); padding-block: 5px; text-underline-offset: .22em; }
+  @media (max-width: 1120px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 875px) {
+    .width { width: calc(100% - 32px); }
+    .layout { grid-template-columns: minmax(0,1fr); gap: 12px; padding-top: 13px; }
+    .sidebar { display: none; }
+    .mobile-nav { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: center; gap: 7px; }
+    .mobile-nav label { color: var(--muted); font-size: .9rem; }
+    .mobile-nav select { width: 100%; min-height: 43px; padding: .4em 2em .4em .55em; color: var(--ink); border: 1px solid #b7c5df; border-radius: 8px; background: white; appearance: none; }
+    .mobile-select { position: relative; }
+    .mobile-select::after { content: ''; position: absolute; right: 13px; top: 16px; width: 8px; height: 8px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+  }
+  @media (max-width: 620px) {
+    .width { width: calc(100% - 24px); }
+    .top .width { min-height: 54px; gap: 8px; }
+    .overview-hero, .split, .worked-columns.graph-on, .choices { grid-template-columns: minmax(0,1fr); }
+    .hero { border-radius: 17px; }
+    .guide-controls { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 7px; }
+    .guide-controls button { padding: .35em .5em; }
+  }
+  @media (max-width: 440px) { .grid { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#overview" id="skip">跳到主内容</a>
+<header class="top">
+  <div class="width">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">f′</span>一元微分课堂</a>
+    <p id="course-progress" class="course-progress"></p>
+  </div>
+</header>
+<div class="width layout">
+  <aside class="sidebar" aria-label="章节导航"><nav id="sidebar"></nav></aside>
+  <div class="mobile-nav">
+    <label for="chapter-select">课程目录</label>
+    <div class="mobile-select"><select id="chapter-select"></select></div>
+  </div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<noscript><p class="width">开启浏览器中的 JavaScript 后，即可切换讲解与提交复练答案。</p></noscript>
+<script>
+const foundations = [
+  {
+    id: 'derivative', title: '导数的定义与意义',
+    lead: '先求一小段的平均变化率，再让这段距离趋近于 0。',
+    formula: ['f′(a) = lim(h→0) [f(a+h) − f(a)] / h', '切线方程　y = f(a) + f′(a)(x−a)'],
+    read: '差商是割线斜率。若两侧的差商趋向同一个有限数，它就是这一点的切线斜率。把 a 改成变量 x，就得到导函数 f′。',
+    steps: [
+      ['取两个点', '在 y=x² 上取 (1,1) 与 (1+h,(1+h)²)。纵坐标变化是 (1+h)²−1，横坐标变化是 h。'],
+      ['算平均变化率', '只在 h≠0 时做除法。(2h+h²)/h=2+h。化简之后就能看出 h 很小时会怎样。'],
+      ['让第二个点靠近', 'h 从正负两侧趋近 0，2+h 都趋近 2。因此 f′(1)=2，切线是 y−1=2(x−1)。']
+    ],
+    examples: [
+      ['切线斜率', 'y=x² 在 x=1 处的割线怎样变成切线？', ['先固定 (1,1)，再把第二个点放在 x=1+h。', 'h=1 时斜率为 3，h=−0.5 时斜率为 1.5。两侧都朝 2 靠近。', '把斜率 2 和点 (1,1) 代入点斜式。'], '切线是 y=2x−1。', 'tangent'],
+      ['瞬时速度', '位置 s(t)=t³ 米，t=2 秒时速度是多少？', ['把两时刻的位置差除以时间差。', '[(2+h)³−8]/h = 12+6h+h²。', '令 h→0，单位从米变为米每秒。'], '瞬时速度是 12 米/秒。']
+    ],
+    practice: [
+      q('f(x)=x² 时，x=3 处的导数是多少？', '6', '9', '3', '差商化简为 6+h，极限为 6。', '9 是 f(3)。题目要的是差商的极限。', '导数是 2x。把 3 代进去再乘 2。'),
+      q('斜率为 2 且过点 (1,1) 的切线是哪条？', 'y=2x−1', 'y=2x+1', 'y=x+1', '点斜式为 y−1=2(x−1)。', '代入 x=1 检查，这条线通过 (1,3)。', '这条线的斜率为 1。'),
+      q('如果 s(t)=t² 米，t=3 秒的瞬时速度是多少？', '6 米/秒', '9 米', '3 米/秒', 's′(t)=2t，所以 s′(3)=6。', '9 米是位置值。对时间求导才得到速度。', '从 0 到 3 秒的平均速度是 3，瞬时速度要看 t=3 的导数。')
+    ]
+  },
+  {
+    id: 'differentiability', title: '单侧导数、连续与可导',
+    lead: '看清一个尖点为什么会破坏可导，以及拼接函数怎样接得平滑。',
+    formula: ['f′₋(a)=lim(h→0⁻) [f(a+h)−f(a)]/h', 'f′₊(a)=lim(h→0⁺) [f(a+h)−f(a)]/h', '可导 ⟹ 连续'],
+    read: '在区间内点，两个单侧导数必须都存在、有限且相等。连续只检查函数值怎样接上，可导还要检查两侧斜率。',
+    steps: [
+      ['分别从左右看', '对 f(x)=|x|，在 0 处的差商等于 |h|/h。h<0 时为 −1，h>0 时为 1。'],
+      ['比较单侧结果', '两侧斜率不同，所以 0 处没有导数。左右函数值却都趋向 0，函数在此连续。'],
+      ['说明为什么可导能推出连续', '当差商趋向有限值时，f(a+h)−f(a) 等于 h 乘差商。这个乘积趋向 0，所以 f(a+h)→f(a)。']
+    ],
+    examples: [
+      ['绝对值的尖点', '|x| 的图像为什么能连上，却没有同一条切线方向？', ['两边都到达 (0,0)，因此函数值能接上。', '左边直线斜率 −1，右边为 1。两边切线方向不同。'], '在 0 处连续，但不可导。', 'corner'],
+      ['让两段接平', '令 f(x)=x²（x≤1），f(x)=mx+b（x>1）。怎样选 m、b 才在 1 处可导？', ['值要接上，右段趋向 m+b，左段点值等于 1。', '斜率也要接上。左导数为 2，右导数在接上点值后为 m。', '由 m=2、m+b=1 得 b=−1。'], 'm=2，b=−1。']
+    ],
+    practice: [
+      q('|x| 在 x=0 处是什么情况？', '连续且不可导', '可导', '不连续', '函数值接得上，左右斜率为 −1 和 1。', '左右差商不同，无法得到同一个导数。', '左右极限都是 0，正好等于函数值。'),
+      q('若 f 在内点 a 可导，一定能推出什么？', 'f 在 a 连续', 'f′ 一定在 a 连续', 'f′(a) 一定为 0', '增量等于步长乘差商，步长趋零使增量趋零。', '可导只保证 f′(a) 存在，不能保证附近的导数值趋向它。', '例如 f(x)=x 的导数恒为 1。'),
+      q('若在某点左导数为 2、右导数为 2，内点的导数是多少？', '2', '4', '仍可能不存在', '两个有限的单侧差商极限相同，所以双侧极限为 2。', '这里比较两侧极限是否相同，无需相加。', '两个有限单侧极限相同已经足够。')
+    ]
+  },
+  {
+    id: 'rules', title: '基本求导公式与四则运算',
+    lead: '先认结构，再选规则。乘积和商各有自己的求导方式。',
+    formula: ['(u±v)′=u′±v′　　(cu)′=cu′', '(uv)′=u′v+uv′　　(u/v)′=(u′v−uv′)/v²　(v≠0)', '(xʳ)′=rxʳ⁻¹（x>0）　(eˣ)′=eˣ　(aˣ)′=aˣ ln a（a>0）', '(ln x)′=1/x　(logₐ x)′=1/(x ln a)（x>0，a>0 且 a≠1）', '(sin x)′=cos x　(cos x)′=−sin x　(tan x)′=1/cos²x　(cot x)′=−1/sin²x'],
+    read: '常数的导数为 0，整数次幂在原式及导数式有意义的地方也按幂法则计算。三角函数公式用弧度，只在相应函数有定义的地方使用。',
+    steps: [
+      ['拆出最外层结构', '看到 x²eˣ，最外层是乘积。把 x² 和 eˣ 先当作两个块。'],
+      ['两块各求一次导', '对 x² 求导得 2x。对 eˣ 求导仍得 eˣ。乘积法则让每一块各有一次被求导的机会。'],
+      ['合并并检验定义域', '结果是 2xeˣ+x²eˣ。若式子带分母或对数，求导后也要保留原来的定义域限制。']
+    ],
+    examples: [
+      ['乘积 x²eˣ', '给 x²eˣ 求导，哪一项容易漏？', ['把 x² 看成 u，eˣ 看成 v。', 'u′v=2xeˣ，uv′=x²eˣ。', '两项相加可把 eˣ 提出来。'], 'f′(x)=eˣ(x²+2x)。'],
+      ['分式 ln x / x', '怎样避免把商法则的顺序写反？', ['先写「分子导数乘分母」得到 (1/x)·x=1。', '再减「分子乘分母导数」得到 1−ln x。', '除以分母的平方，同时保留 x>0。'], 'f′(x)=(1−ln x)/x²，x>0。']
+    ],
+    practice: [
+      q('x·sin x 的导数是什么？', 'sin x+x cos x', 'x cos x', 'cos x', '两项分别来自对 x 和对 sin x 求导。', '还需要加上 x 的导数乘 sin x。', '乘积求导要保留没有被求导的那一块。'),
+      q('sin x / x 的导数是什么（x≠0）？', '(x cos x−sin x)/x²', '(sin x−x cos x)/x²', 'cos x', '分子是「上导下」减「上下导」。', '你把商法则分子的减法顺序写反了。', '商的导数不能用两个导数相除。'),
+      q('cos x 的导数是哪一个？', '−sin x', 'sin x', '−cos x', 'cos x 求一次导会得到 −sin x。', '在 x 略大于 0 时，cos x 正在下降，导数应为负。', 'cos x 的二阶导数才是 −cos x。')
+    ]
+  },
+  {
+    id: 'chain-inverse', title: '复合函数与反函数求导',
+    lead: '复合函数沿着内外两层求导，反函数则在对应点把斜率取倒数。',
+    formula: ['[f(g(x))]′ = f′(g(x))·g′(x)', '(f⁻¹)′(b) = 1/f′(a)，其中 b=f(a)，f′(a)≠0', '(arcsin x)′=1/√(1−x²)，(arccos x)′=−1/√(1−x²)（|x|<1）', '(arctan x)′=1/(1+x²)'],
+    read: '链式法则保留内层再做外层求导。反函数公式用于局部可逆并且原斜率非零的对应点。f⁻¹ 表示反函数，1/f 表示倒数函数。',
+    steps: [
+      ['命名内层', '对 y=ln(1+x²)，先设 u=1+x²。y=ln u，外层的导数是 1/u。'],
+      ['补上内层变化率', 'du/dx=2x，所以 dy/dx=(1/u)·2x=2x/(1+x²)。漏乘 2x 就漏掉了内层的变化。'],
+      ['用恒等式看反函数', '若 g=f⁻¹，则 f(g(b))=b。两边对 b 求导得到 f′(g(b))·g′(b)=1，因此 g′(b)=1/f′(a)。']
+    ],
+    examples: [
+      ['多层复合', '求 (sin(3x))² 的导数。', ['最外层是平方，产生 2sin(3x)。', '中间一层是 sin(3x)，产生 cos(3x)。', '最内层 3x 的导数是 3，把三层的结果相乘。'], '导数为 6sin(3x)cos(3x)。'],
+      ['反函数的对应点', '已知 f(x)=x+x³，求反函数 g 在 2 处的导数。', ['先找 f(a)=2 的点。f(1)=2，而且 f′(x)=1+3x²>0，所以对应点唯一。', '原函数在 1 处的斜率是 4。', '反函数图像把横纵坐标对调，所以在 2 处取斜率的倒数。'], 'g′(2)=1/4。']
+    ],
+    practice: [
+      q('e^(3x) 的导数是哪一个？', '3e^(3x)', 'e^(3x)', '3x·e^(3x)', '外层求导后乘内层 3x 的导数 3。', '你保留了外层的导数，还差内层的导数。', '内层要取导数 3，不直接乘原式 3x。'),
+      q('f(2)=5，f′(2)=4，且 f 在 2 附近可逆。反函数在 5 处的导数是多少？', '1/4', '4', '1/5', '反函数在 5 对应的原输入是 2，原斜率为 4。', '反函数交换横纵坐标，斜率要取倒数。', '倒数作用在导数 4 上，函数值 5 决定对应点。'),
+      q('arctan x 在 x=1 处的导数是多少？', '1/2', '1', '不存在', '代入公式 1/(1+x²)，得到 1/2。', 'arctan 在 0 处的导数才是 1。', 'arctan 的导数 1/(1+x²) 在实数上都有定义。')
+    ]
+  },
+  {
+    id: 'implicit-parametric', title: '隐函数、参数曲线与对数求导',
+    lead: '即使 y 没有单独解出来，也可以从它满足的关系式求斜率。',
+    formula: ['F(x,y)=0，且 F 在邻域有连续的一阶偏导、Fᵧ≠0 时，局部有 y′=−Fₓ/Fᵧ', 'x=x(t)，y=y(t) 时，dy/dx=y′(t)/x′(t)（x′(t)≠0）', '二阶参数求导　d²y/dx² = [d(dy/dx)/dt]/(dx/dt)', '若 y>0，ln y 对 x 求导得到 y′/y'],
+    read: 'Fₓ 与 Fᵧ 表示分别保持另一个变量不变时的导数。隐式求导时把 y 当作 y(x)，动到 y 的地方都要乘 y′。参数曲线先对同一个参数分别求导。',
+    steps: [
+      ['对等式两边求导', '圆满足 x²+y²=25。左边对 x 求导是 2x+2y·y′，右边为 0。'],
+      ['把含 y′ 的项留下', '整理出 2y·y′=−2x。当 y≠0，可以除以 2y，得到 y′=−x/y。'],
+      ['回到原来的点', '在 (3,4)，切线斜率为 −3/4。若 y=0，不能用这个相除的公式，要换一种方法判断切线。']
+    ],
+    examples: [
+      ['圆的切线', '在圆 x²+y²=25 的 (3,4) 处，切线斜率是多少？', ['把 y 看作 x 的函数，用链式法则对 y² 求导。', '解 2x+2y·y′=0，再代入点坐标。'], '切线斜率为 −3/4。'],
+      ['由参数求斜率', 'x=t²，y=t³。求 t=2 处的 dy/dx。', ['两边分别对 t 求导，dx/dt=2t，dy/dt=3t²。', '因为 t=2 时 dx/dt=4，不为 0，可以计算两者的比。'], 'dy/dx=12/4=3。'],
+      ['指数和底数都变', '求 xˣ 在 x>0 时的导数。', ['设 y=xˣ，取自然对数得到 ln y=x ln x。', '两边求导得 y′/y=ln x+1。', '把 y=xˣ 代回去。'], 'y′=xˣ(ln x+1)。']
+    ],
+    practice: [
+      q('对等式中的 y² 关于 x 求导，y=y(x)，得到什么？', '2y·y′', '2y', '2x', '先求平方的导数，再乘内层 y 的导数。', '少了链式法则中的 y′。', '里面的函数是 y(x)，并非 x。'),
+      q('x=t²，y=t³，t=1 时的 dy/dx 是多少？', '3/2', '3', '2/3', '用 (dy/dt)/(dx/dt)=3/2。', '3 是 dy/dt，还要除以 dx/dt。', '你把分子和分母颠倒了。'),
+      q('若 y(x)>0，ln(y(x)) 对 x 的导数是什么？', 'y′/y', '1/y', 'ln y′', '外层给出 1/y，再乘内层导数 y′。', '1/y 只考虑了外层。', '导数要按链式法则计算，不能把求导直接挪进对数。')
+    ]
+  },
+  {
+    id: 'higher', title: '高阶导数',
+    lead: '一阶看变化率，二阶看变化率怎样变。重复求导时要分清阶数和幂。',
+    formula: ['f″=(f′)′　　f⁽ⁿ⁾=(f⁽ⁿ⁻¹⁾)′', '(uv)⁽ⁿ⁾ = Σₖ₌₀ⁿ C(n,k)·u⁽ᵏ⁾·v⁽ⁿ⁻ᵏ⁾', 's′(t) 是速度，s″(t) 是加速度'],
+    read: '上标括号里的 n 表示求导 n 次，(f′)² 表示把一阶导数平方。莱布尼茨公式中，C(n,k) 是从 n 次求导里选 k 次落在 u 上的组合数。',
+    steps: [
+      ['先求出第一次变化率', '如果位置是 s(t)=t⁴，一阶导数 4t³ 给出每个时刻的速度。'],
+      ['再对速度求导', 'v(t)=4t³ 的导数是 12t²，所以加速度为 12t²。依次还能得到三阶 24t、四阶 24。'],
+      ['辨认规律', '多项式超过次数后导数为 0。sin x 每求四次导回到 sin x。判断规律后就不用每一级都写出来。']
+    ],
+    examples: [
+      ['速度与加速度', 's(t)=t³，t=2 时速度和加速度各是多少？', ['位置求导得 v(t)=3t²，所以 v(2)=12。', '速度再求导得 a(t)=6t，所以 a(2)=12。', '两个数碰巧相同，若位置单位是米，它们的单位分别是米/秒与米/秒²。'], '速度 12 米/秒，加速度 12 米/秒²。'],
+      ['快速求第十阶', 'sin x 的第十阶导数是什么？', ['前四次依次得到 cos x、−sin x、−cos x、sin x。', '10=4×2+2。去掉两个完整周期，相当于求两次导。'], 'f⁽¹⁰⁾(x)=−sin x。'],
+      ['乘积的二阶导', '如何求 x²eˣ 的二阶导数？', ['乘积法则连续用两次，得到 u″v+2u′v′+uv″。', '代 u=x²、v=eˣ，把 eˣ 提出来。'], '二阶导数为 (x²+4x+2)eˣ。']
+    ],
+    practice: [
+      q('x⁴ 的三阶导数是什么？', '24x', '12x²', '24', '依次求导得到 4x³、12x²、24x。', '12x² 是二阶导，继续求一次。', '24 是四阶导数。'),
+      q('若 s(t)=2t³ 米，t=1 秒时加速度是多少？', '12 米/秒²', '6 米/秒', '2 米', '二次求导得到 12t，代入 1 得 12。', '6 米/秒是 t=1 时的速度。', '2 米是 t=1 时的位置。'),
+      q('(uv)″ 的中间交叉项是什么？', '2u′v′', 'u′v′', 'u″v″', '对 u′v 和 uv′ 再求导，各产生一次 u′v′。', '还有另一项也会产生 u′v′。', '总共只求两次导，u、v 各求一次形成交叉项。')
+    ]
+  },
+  {
+    id: 'differentials', title: '微分、线性近似与误差',
+    lead: '用切线估算小改变量。先找一个好算的基点，再加上斜率乘步长。',
+    formula: ['dy = f′(a)·dx，通常取 dx=Δx', 'Δy = f(a+Δx)−f(a) = f′(a)Δx+o(Δx)', 'f(a+h) ≈ f(a)+f′(a)h'],
+    read: 'dy 是增量的线性部分。o(Δx) 表示把误差除以 Δx 后会趋于 0。复合关系 y=f(u) 也可以写 dy=f′(u)du。',
+    steps: [
+      ['确定基点和步长', '为估算 √4.04，选容易开方的 4，步长 h=0.04。'],
+      ['只算线性的那部分', '对 f(x)=√x，f′(x)=1/(2√x)。基点的斜率 f′(4)=1/4，因此 dy=(1/4)·0.04=0.01。'],
+      ['把修正加回原值', 'f(4)=2，估算值是 2.01。因为平方根曲线开口向下，切线在曲线上方，线性近似略偏大。']
+    ],
+    examples: [
+      ['估算平方根', '不用计算器，怎样估算 √4.04？', ['选基点 4，原值为 2。', '在基点的斜率为 1/4，横向增加 0.04 会带来约 0.01 的纵向增加。'], '√4.04≈2.01。', 'linear'],
+      ['区分 dy 和 Δy', '若 y=x²，从 x=2 走到 2.1，dy 和实际增量各是多少？', ['dy=2x·dx，在 x=2 代入 dx=0.1，得到 0.4。', '实际增量 Δy=2.1²−2²=0.41。', '两者差 0.01，正好是这次步长的平方。'], 'dy=0.4，Δy=0.41。']
+    ],
+    practice: [
+      q('对 y=x²，在 x=2、dx=0.1 时，dy 等于多少？', '0.4', '0.41', '0.2', 'dy=2·2·0.1=0.4。', '0.41 是实际增量，多了 (0.1)²。', '在 x=2 的斜率是 4。'),
+      q('用线性近似估算 √9.06，取基点 9，结果是多少？', '3.01', '3.06', '3.02', '在 9 的斜率为 1/6，修正量是 0.06/6=0.01。', '0.06 是横向变化，还要乘基点斜率。', '平方根的导数为 1/(2√x)，代入 9 后是 1/6。'),
+      q('o(Δx) 表示哪一条？', '误差除以 Δx 后趋向 0', '误差恒为 0', '误差除以 Δx 后趋向 1', '它描述误差相对步长小得更快。', '高阶误差可以非零，例如二次函数的 (Δx)²。', '如果商趋向 1，误差与步长同阶。')
+    ]
+  }
+];
+
+
+const theorems = [
+  {
+    id: 'mean-value', title: '罗尔与拉格朗日中值定理',
+    lead: '只知道两个端点，也能保证中间有一条与割线平行的切线。',
+    formula: ['连续于 [a,b]、可导于 (a,b)　⟹　∃ ξ∈(a,b)，f′(ξ)=[f(b)−f(a)]/(b−a)', '若另有 f(a)=f(b)，则 ∃ ξ∈(a,b)，f′(ξ)=0（罗尔定理）'],
+    read: 'ξ 在开区间内，定理保证至少有一个。拉格朗日右边是整段的平均斜率，左边是某一点的瞬时斜率。',
+    steps: [
+      ['先检查条件', '函数要在闭区间上连续，端点也要接得上。区间内部每一点都要可导。罗尔定理还要求两端点等高。'],
+      ['把割线从原函数里减掉', '令 ℓ(x) 为通过两端点的直线。g(x)=f(x)−ℓ(x) 在两端都等于 0，因此能对 g 用罗尔定理。'],
+      ['把斜率加回来', '某个 ξ 处 g′(ξ)=0，所以 f′(ξ)=ℓ′。割线的斜率正是 [f(b)−f(a)]/(b−a)。']
+    ],
+    examples: [
+      ['找一条平行切线', '对 f(x)=x²，区间 [0,2]，找一个拉格朗日中值点。', ['多项式满足连续、可导条件。割线斜率为 (4−0)/2=2。', 'f′(x)=2x，令 2ξ=2，得 ξ=1，确实在 (0,2)。'], '割线 y=2x 和切线 y=2x−1 平行。', 'mean-value'],
+      ['等高的两端', '对 f(x)=x²−2x，为什么 [0,2] 能用罗尔定理？', ['f(0)=f(2)=0，多项式在区间内可导。', 'f′(x)=2x−2，令它等于 0 得 ξ=1。'], '在 ξ=1 处有水平切线。'],
+      ['检查一个反例', 'f(x)=|x| 在 [−1,1] 端点等高，一定存在水平切线吗？', ['它在闭区间连续，且两个端点的函数值都为 1。', '在内部的 0 处不可导。其余点的斜率只有 −1 或 1。'], '缺少内部可导的条件，这里没有水平切线。', 'corner']
+    ],
+    practice: [
+      q('罗尔定理比拉格朗日中值定理多要求什么？', 'f(a)=f(b)', 'f′(a)=f′(b)', 'f(a)=f(b)=0', '只要两端函数值相等，割线斜率就是 0。', '定理没有要求端点导数相等。', '两端函数值相等就够了，它们可以同时不为 0。'),
+      q('对 f(x)=x² 在 [1,3]，拉格朗日中值点可取哪个？', '2', '4', '1', '割线斜率为 (9−1)/2=4，解 2ξ=4 得 2。', '4 是割线的斜率。中值点 ξ 必须落在 (1,3)。', '定理找的是内点，1 是端点。'),
+      q('若 f 在 [a,b] 连续、内部可导且 f′ 恒为 0，f 有什么性质？', '在 [a,b] 上恒为常数', '只保证两端的值相等', '函数值恒为 0', '任取两点用拉格朗日定理，函数值差等于 0。', '可在任意两点之间应用定理，所以区间上每处都相等。', '导数为零说明值不变，函数值本身可为任意常数。')
+    ]
+  },
+  {
+    id: 'cauchy', title: '柯西中值定理',
+    lead: '当两个量都在变化时，把两者的总变化与某点的瞬时变化联系起来。',
+    formula: ['[f(b)−f(a)]g′(ξ) = [g(b)−g(a)]f′(ξ)，ξ∈(a,b)', '若 g′ 在 (a,b) 上始终非零，则 [f(b)−f(a)]/[g(b)−g(a)] = f′(ξ)/g′(ξ)'],
+    read: 'f、g 都须在 [a,b] 连续、在 (a,b) 可导。先记交叉相乘的形式。要写成比值，必须允许分母相除。',
+    steps: [
+      ['把两个端点差记下来', '记 Δf=f(b)−f(a)，Δg=g(b)−g(a)。想构造两端取值相同的函数。'],
+      ['做出能用罗尔定理的函数', '令 H(x)=Δg·f(x)−Δf·g(x)。H 的端点之差为 Δg·Δf−Δf·Δg=0。'],
+      ['到中间比较两个变化率', '罗尔定理给出 H′(ξ)=0。移项即 Δg·f′(ξ)=Δf·g′(ξ)。若 g′ 处处非零，罗尔定理也保证 Δg≠0。']
+    ],
+    examples: [
+      ['比较平方与立方', 'f(x)=x²，g(x)=x³，在 [1,2] 找一个中值点。', ['总变化的比是 (4−1)/(8−1)=3/7。', '内部的导数比为 2x/(3x²)=2/(3x)。', '令 2/(3ξ)=3/7，解得 ξ=14/9，在区间内。'], 'ξ=14/9。'],
+      ['分母为零的情形', 'f(x)=x，g(x)=x²，在 [−1,1] 能写出导数比吗？', ['Δf=2，Δg=0，端点差的比不存在。', '交叉等式仍成立，给 2·2ξ=0，在 ξ=0 时满足。'], '本例只用交叉相乘的形式，ξ=0。']
+    ],
+    practice: [
+      q('柯西中值定理取 g(x)=x，会化成什么？', '拉格朗日中值定理', '洛必达法则', '泰勒公式', 'g(b)−g(a)=b−a，且 g′(ξ)=1，代入即得。', '洛必达讨论商的极限，这里还是一个区间上的中值关系。', '泰勒公式需要围绕某点匹配多阶导数。'),
+      q('若 g(a)=g(b)，柯西中值定理应优先写成哪种形式？', '交叉相乘的等式', '端点差相除', '两导数相除', '端点差 g(b)−g(a)=0，不能作分母。', '分母为 0，应保留乘积形式。', '还不能保证中值点处的 g′ 非零，先用交叉形式。'),
+      q('f、g 分别满足哪组正则性条件？', '闭区间连续，开区间可导', '开区间可导即可', '只有两端点连续即可', '两个函数都要满足条件，才能把它们的线性组合交给罗尔定理。', '还要控制闭区间两端的连续性。', '开区间内部的可导性也不可少。')
+    ]
+  },
+  {
+    id: 'taylor', title: '泰勒公式与余项',
+    lead: '线性近似只对齐一阶导数。多对齐几阶，便得到更高次的局部近似。',
+    formula: ['Pₙ(x)=f(a)+f′(a)(x−a)+f″(a)(x−a)²/2!+⋯+f⁽ⁿ⁾(a)(x−a)ⁿ/n!', 'f(x)=Pₙ(x)+Rₙ(x)　　Rₙ(x)=f⁽ⁿ⁺¹⁾(ξ)(x−a)ⁿ⁺¹/(n+1)!'],
+    read: '第二个等式给出拉格朗日余项，ξ 在 a 与 x 之间。可用一个充分条件记忆它：f 在包含两点的区间内有连续的 n+1 阶导数。若在 a 附近有连续的 n 阶导数，也可写佩亚诺余项 Rₙ=o((x−a)ⁿ)。',
+    steps: [
+      ['先确定展开中心', '要在 x=1 附近近似 ln x，就取 a=1。多项式要写成 (x−1) 的幂。'],
+      ['在中心代入函数值和导数', 'ln 1=0，一阶导数在 1 处为 1，二阶导数在 1 处为 −1。二次项还要除以 2!。'],
+      ['写出近似并判断误差', 'P₂(x)=(x−1)−(x−1)²/2。若知道区间内三阶导数的上界，就能用余项公式估计误差。']
+    ],
+    examples: [
+      ['在 1 附近展开', '用以 1 为中心的二次多项式估算 ln 1.1。', ['设 h=x−1=0.1。', '将 P₂(x)=h−h²/2 代入，得到 0.1−0.005=0.095。', '三阶导数 2/x³ 为正，这次的三次余项为正，所以原值略大于估值。'], 'ln 1.1≈0.095，略低估。'],
+      ['给出可核对的误差上界', '用 eˣ 的二次泰勒多项式估算 e^0.1，误差如何控制？', ['P₂(0.1)=1+0.1+0.1²/2=1.105。', '三阶导数是 eˣ，在 [0,0.1] 上的最大值是 e^0.1。', '把最大值代入余项不等式即可。'], '0<R₂(0.1)≤e^0.1/6000。', 'taylor']
+    ],
+    practice: [
+      q('在 a=2 展开时，三次项用什么幂？', '(x−2)³', 'x³', '(2x)³', '变量离展开中心的距离是 x−2。', '只有展开中心为 0 时才直接写 x³。', '展开中心要通过相减进入幂次。'),
+      q('若 f⁽⁴⁾(a)=48，四次项的系数是多少？', '2', '12', '48', '系数为 48/4!=48/24=2。', '要除以 4!，不只除以 4。', '求四次导会把系数乘上 4!，所以反求系数要除。'),
+      q('若 |f‴|≤6，x−a=0.1，二次近似的拉格朗日余项绝对值至多是多少？', '0.001', '0.006', '0.01', '上界是 6·(0.1)³/3!=0.001。', '你忘了除以 3!。', '二次近似的拉格朗日余项使用三次幂。')
+    ]
+  },
+  {
+    id: 'maclaurin', title: '麦克劳林展开',
+    lead: '为什么 sin(0.1) 几乎等于 0.1？先看在 0 处展开的公式，再找第一次修正。',
+    formula: ['f(x)=f(0)+f′(0)x+f″(0)x²/2!+f‴(0)x³/3!+R₃(x)', 'xⁿ 的系数 = f⁽ⁿ⁾(0)/n!'],
+    read: '麦克劳林公式就是展开中心取 0 的泰勒公式。前四项从常数项排到三次项，R₃ 是原函数与三次近似之间的差。各阶导数都在 0 处取值，变量 x 仍可取 0 附近的数。',
+    steps: [
+      ['先匹配函数值和斜率', 'sin 0=0，所以常数项为 0。sin x 的一阶导数是 cos x，代 0 得 1，所以一次项是 x。这里的 0.1 用弧度。'],
+      ['二次项为什么消失', 'sin x 的二阶导数是 −sin x。代 0 得 0，所以 x² 的系数是 0。'],
+      ['找第一次修正', '三阶导数是 −cos x，代 0 得 −1。设三次项是 ax³，它的三阶导数是 6a。于是 a=−1/6。'],
+      ['把近似代回开头', '用 x−x³/6 估算 sin(0.1)，得到 0.0998333，原值约 0.0998334。任意 axⁿ 连求 n 次导会得到 a·n!，所以反求系数就要除以 n!。']
+    ],
+    examples: [
+      ['eˣ', '为什么 eˣ 的每个次数都出现？', ['eˣ 任意阶导数仍是 eˣ，在 0 的值一直是 1。', '第 n 项是 xⁿ/n!。例如三次项为 x³/6。'], 'eˣ=1+x+x²/2!+x³/3!+⋯，对全体实数成立。', 'taylor'],
+      ['cos x', '为什么 cos x 只留下偶次幂？', ['奇数阶导数是 ±sin x，代入 0 都得到 0。', '偶数阶在 0 处的值交替为 1、−1、1，对应交替的符号。'], 'cos x=1−x²/2!+x⁴/4!−⋯，对全体实数成立。'],
+      ['sin x', '三次项之后的下一项是什么？', ['四阶导数回到 sin x，在 0 处为 0。', '五阶导数是 cos x，在 0 处为 1，所以五次项系数为 1/5!。'], 'sin x=x−x³/3!+x⁵/5!−⋯，对全体实数成立。'],
+      ['ln(1+x)', '为什么这一展开要标注成立范围？', ['一阶导数为 1/(1+x)，求导逐阶得到交替的符号。在 0 处除以 n!，n≥1 时得到 (−1)ⁿ⁻¹/n。', '直接写无限和时，本例在 −1<x≤1 表示原函数。x=1 时得到交错调和级数，x=−1 时原函数无定义。'], 'ln(1+x)=x−x²/2+x³/3−⋯，−1<x≤1。']
+    ],
+    practice: [
+      q('若 f″(0)=−4，x² 的系数是多少？', '−2', '−4', '2', 'ax² 求两次导为 2a，令 2a=−4。', '你找到了二阶导数值，还要再除以 2!。', '阶乘是正数，除完仍应保留负号。'),
+      q('cos x 没有 x³ 项，是因为什么？', '三阶导数在 0 处为 0', 'cos 0=0', '3!=0', '三阶导数是 sin x，代 0 后三次项系数为 0。', 'cos 0=1，它决定的是常数项。', '3!=6，令该项消失的是分子为 0。'),
+      q('用二次麦克劳林多项式估算 e^0.1，结果是多少？', '1.105', '1.1', '1.11', '1+0.1+(0.1)²/2=1.105。', '1.1 只保留到一次，还需要二次项。', '二次项 x² 还要除以 2!。')
+    ]
+  },
+  {
+    id: 'lhopital', title: '洛必达法则与适用条件',
+    lead: '先识别未定式，再用分子、分母的导数比帮助判断原来的极限。',
+    formula: ['f/g 呈 0/0 或 ∞/∞，且满足条件时，lim f/g = lim f′/g′', '两函数在去心邻域可导，g′≠0；导数比的极限存在（可为 ±∞）'],
+    read: '这里的 ∞/∞ 表示分子、分母各自发散到正或负无穷。遇到乘积、差或幂，先化成合适的商。原商的极限存在时，导数比的极限仍可能不存在。',
+    steps: [
+      ['先验证是哪种形式', '看 x→0 时 ln(1+x)/x。分子和分母都趋向 0，所以是 0/0。'],
+      ['分别求导', '分子导数是 1/(1+x)，分母导数是 1。周围的定义域满足条件。'],
+      ['检查新极限', '导数比趋向 1，就能推出原分式极限为 1。若求导后的式子依旧是未定式，要重新检查条件再决定。']
+    ],
+    examples: [
+      ['从 0/0 出发', '求 x→0 时 (eˣ−1)/x。', ['先确认分子与分母同时趋 0。', '分别求导得到 eˣ 和 1，导数比趋 1。'], '原极限为 1。'],
+      ['把乘积改成商', '求 x→0⁺ 时 x ln x 的极限。', ['直接看是 0×(−∞)。改写成 (ln x)/(1/x)，得到无穷型的商。', '分子导数为 1/x，分母导数为 −1/x²，导数比等于 −x。'], '右极限为 0。'],
+      ['导数比可能不给答案', 'x→+∞ 时，(x+sin x)/x 能否靠一次洛必达得出结果？', ['形式是 ∞/∞。导数比为 1+cos x，没有极限。', '回到原式写成 1+(sin x)/x。由于正弦有界，附加项趋 0。'], '原极限仍为 1，换有界夹逼来求。']
+    ],
+    practice: [
+      q('x→0 时，(1+x)/x 可以直接用洛必达吗？', '不可以，分子趋 1', '可以，因为分母趋 0', '可以，因为它是 0/0', '分子趋于 1、分母趋于 0，不是所需的未定型。', '只检查分母不够，还必须判断分子。', '代入 x=0 后，分子是 1。'),
+      q('x→+∞ 时，ln x / x 的极限是多少？', '0', '1', '+∞', '是 ∞/∞。导数比为 1/x，趋于 0。', '分子导数是 1/x，分母导数是 1，不能把两者都当成 1。', '原式是无穷型的商，先看导数比。'),
+      q('如果导数比的极限不存在，可以直接断定原分式极限不存在吗？', '不能，需另找方法', '可以，两者完全等价', '原分式极限必为 0', '导数比有极限是用法则推出原极限的条件，反向没有保证。', '可试 (x+sin x)/x，这两个极限的存在性就不同。', '只凭导数比无极限，连原极限的具体值都无法判断。')
+    ]
+  }
+];
+
+
+const applications = [
+  {
+    id: 'monotonicity', title: '单调性与极值',
+    lead: '导数的正负告诉你曲线往哪走。极值要看符号怎样变。',
+    formula: ['f′>0　⟹　严格递增　　f′<0　⟹　严格递减', '局部极值若可导且位于内点，则 f′=0（费马引理）', '若 f′(c)=0 且 f″(c)>0，则 c 是局部极小点；f″(c)<0 时是局部极大点', '求闭区间最大最小值时，比较端点与所有内部候选点'],
+    read: '内部候选点包括导数为零或导数不存在、但函数有定义的点。导数为零只说明切线水平。二阶导数等于 0 时，可回到一阶导数的符号表。若 f′≥0，能保证函数不减，严格递增还需进一步判断。',
+    steps: [
+      ['找符号可能改变的位置', '给 f(x)=x³−3x 求导，得 f′(x)=3(x−1)(x+1)。临界点是 −1 和 1。'],
+      ['在各区间判断正负', 'f′ 在 (−∞,−1)、(−1,1)、(1,∞) 上依次为正、负、正，因此曲线先升、后降、再升。'],
+      ['从方向变化判断极值', '−1 处由升转降，局部极大值 f(−1)=2。1 处由降转升，局部极小值 f(1)=−2。']
+    ],
+    examples: [
+      ['画符号表', '找 x³−3x 的单调区间与局部极值。', ['解 f′=0，把数轴分成三段。', '三段符号为 +、−、+。比较每个临界点两边的变化方向。'], '在 −1 处局部极大，在 1 处局部极小。', 'cubic'],
+      ['没有导数也可取极值', '|x| 为什么在 0 处有最小值？', ['函数在 0 处有定义，左右导数不相等。', '左侧一直下降，右侧一直上升。并且 |x|≥0。'], '0 是全局最小点，此处的导数不存在。', 'corner'],
+      ['比较闭区间候选点', '求 x² 在 [−1,2] 上的最大和最小值。', ['内部驻点是 0，两个端点也要代入。', 'f(−1)=1，f(0)=0，f(2)=4。'], '最小值 0，最大值 4。']
+    ],
+    practice: [
+      q('f′ 在 c 左侧为正、右侧为负，且 f 在 c 连续。c 是什么？', '局部极大点', '局部极小点', '肯定没有极值', '曲线在 c 前上升，过 c 后下降。', '局部极小则是左边下降、右边上升。', '连续时，两侧方向的改变正能判定极值。'),
+      q('f(x)=x³ 在 0 处 f′(0)=0，它是极值点吗？', '不是，左右仍递增', '是极大点', '是极小点', 'f′(x)=3x²，0 的左右两侧都为正，没有换向。', '局部极大要求由增到减。本例右边仍增。', '本例左边也在递增，未发生由降转升。'),
+      q('连续函数在闭区间上求最大值，要比较哪些点？', '端点与内部临界点', '只比较导数为 0 的点', '只比较两端', '端点和内部导数为零或无导数且函数有定义的点都可能是候选点。', '在区间端点也可能达到最大。', '例如 −x² 在 [−1,1] 的最大值取在内部。')
+    ]
+  },
+  {
+    id: 'concavity', title: '凹凸性与拐点',
+    lead: '一阶导数描述升降，二阶导数描述斜率是在增大还是减小。',
+    formula: ['f″>0　⟹　f′ 递增，曲线开口向上', 'f″<0　⟹　f′ 递减，曲线开口向下', '连续曲线在某点两侧改变凹凸方向，该点为拐点'],
+    read: '用「开口向上、开口向下」避免各教材对凹凸名称的差异。f″=0 或不存在可以用来找候选点，仍要检验两侧是否改变方向。',
+    steps: [
+      ['先算二阶导数', '对 x³，一阶导数为 3x²，二阶导数为 6x。'],
+      ['分别看两侧', 'x<0 时二阶导数为负，曲线开口向下。x>0 时为正，开口向上。'],
+      ['核对是否真的改变', '函数在 0 连续，两侧方向不同，所以 (0,0) 是拐点。相比之下 x⁴ 的 f″=12x²，两边都不改变方向。']
+    ],
+    examples: [
+      ['有拐点的三次曲线', 'x³ 在 0 附近为什么既一直递增，又会改变凹凸方向？', ['f′(x)=3x²，在两侧均为正，函数一直递增。', 'f″(x)=6x，在左侧为负、右侧为正。两件事检查的是不同的导数。'], '(0,0) 是拐点。', 'inflection'],
+      ['二阶导数为零的反例', 'x⁴ 的 f″(0)=0，0 是拐点吗？', ['f″(x)=12x²，除了 0 以外都为正。', '曲线经过 0 前后都开口向上。'], '0 处的二阶导数为零，但没有拐点。']
+    ],
+    practice: [
+      q('若区间上 f″>0，能判断什么？', '斜率随 x 增大', '函数值一定递增', '斜率一定为正', 'f″ 是 f′ 的变化率。它为正说明 f′ 在增加。', '斜率可能仍为负。例如 x² 在 x<0 时。', '斜率从 −3 增到 −1 也属于增大。'),
+      q('f″(c)=0 就能判定拐点吗？', '不能，还要看凹凸方向是否改变', '能，因为切线水平', '能，因为函数会在 c 处变号', 'x⁴ 在 0 的二阶导数为 0，但两侧方向相同。', '切线是否水平看 f′(c)，不是 f″(c)。', '拐点要判断曲线凹凸性，函数值可以一直为正。'),
+      q('x³−3x 的拐点是哪个？', '(0,0)', '(−1,2)', '(1,−2)', '二阶导数为 6x，在 0 处由负变正。', '这是局部极大点，二阶导数没有在该点两侧换号。', '这是局部极小点，二阶导数没有在该点两侧换号。')
+    ]
+  },
+  {
+    id: 'graph', title: '曲线描绘、渐近线与曲率',
+    lead: '先确定曲线在哪，再看它去哪里、怎么弯。用几个判断把草图画出来。',
+    formula: ['f(x)→L（x→±∞）　⟹　水平渐近线 y=L', 'f(x)−(kx+b)→0（x→±∞）　⟹　渐近线 y=kx+b', 'f(x)→±∞（x→a 的某一侧）　⟹　竖直渐近线 x=a', 'κ = |y″| / [1+(y′)²]^(3/2)（光滑函数图像）'],
+    read: '两个无穷远方向分别检查。斜渐近线可先求 k=lim f(x)/x，再求 b=lim[f(x)−kx]。曲率的绝对值越大，曲线在该点弯得越紧。',
+    steps: [
+      ['先找定义域和渐近趋势', '取 f(x)=x+1/x，x≠0。靠近 0 时 1/x 的绝对值发散，所以 x=0 是竖直渐近线。'],
+      ['用导数把曲线分段', 'f′=1−1/x²，驻点为 −1 和 1。f″=2/x³，左支开口向下，右支开口向上。'],
+      ['把远处的形状接上', '当 |x|→∞，f(x)−x=1/x→0。把两支画在斜线 y=x 的对应一侧。']
+    ],
+    examples: [
+      ['找斜渐近线', '对 y=x+1/x，怎样快速找到一条斜渐近线？', ['远处主要是 x，先猜 k=1。', '相减后只剩 1/x，当 x 趋向正或负无穷时都趋于 0。'], 'y=x 是两个无穷远方向的斜渐近线。', 'asymptote'],
+      ['有孔不一定有竖直渐近线', 'f(x)=(x²−1)/(x−1) 在 x=1 是否有竖直渐近线？', ['在 x≠1 时约分得到 x+1。', '靠近 1 时函数值趋于 2。图像在 (1,2) 缺一个点。'], 'x=1 处是一个可去间断点，没有竖直渐近线。'],
+      ['曲线哪里弯得紧', '求 y=x² 在顶点的曲率。', ['顶点处 y′=0，二阶导数恒为 2。', '将两者代入 κ 的公式。'], 'κ(0)=2，曲率半径为 1/κ=1/2。']
+    ],
+    practice: [
+      q('y=2+1/x 在 x→+∞ 时的水平渐近线是？', 'y=2', 'x=2', 'y=0', '1/x 趋于 0，整个函数趋于 2，所以是横线 y=2。', 'x=2 是竖直线，水平线用 y=常数。', '趋于 0 的只有 1/x，还有常数 2。'),
+      q('找 y=2x+1+1/x 在 x→+∞ 时的斜渐近线。', 'y=2x+1', 'y=2x', 'y=x+1', '与 2x+1 相减只剩 1/x，极限为 0。', '相减留下 1+1/x，极限为 1，截距还差 1。', '先看 f(x)/x 的极限，它等于 2。'),
+      q('直线 y=3x+1 的曲率是多少？', '0', '3', '1', '直线的二阶导数恒为 0，因此没有弯曲。', '3 是斜率。曲率公式分子用二阶导数。', '常数项让直线上下移动，不产生曲率。')
+    ]
+  },
+  {
+    id: 'modeling', title: '变化率与最优化建模',
+    lead: '把题意翻译成关系式，才知道要对什么变量求导。',
+    formula: ['相关变化率　先写量之间的关系，再对时间 t 求导', '最优化　目标函数 + 可行区间 → 比较驻点与边界'],
+    read: '相关变化率说的是某一时刻，先求导，再代入那一刻的数据。最优化先确定真正要最大化或最小化的量，并保留长度或时间等约束与单位。',
+    steps: [
+      ['把文字变成方程', '圆的半径 r 随时间增大，面积 A=πr²。要求面积增速，就把两边都当作 t 的函数。'],
+      ['对变化的量应用链式法则', '对 t 求导得 dA/dt=2πr·dr/dt。半径和半径变化率都要代入。'],
+      ['用单位和范围检查', '若 r=3 厘米、dr/dt=2 厘米/秒，则 dA/dt=12π 平方厘米/秒。结果应是面积除以时间。']
+    ],
+    examples: [
+      ['面积的相关变化率', '圆的半径为 3 厘米并以 2 厘米/秒增大，面积如何变化？', ['先写 A(t)=π[r(t)]²。', '按链式法则得 A′(t)=2πr(t)r′(t)，再代入当时的数据。'], '面积正以 12π 平方厘米/秒增大。'],
+      ['周长固定如何围最大面积', '周长为 20 米的长方形，何时面积最大？', ['设一边 x，另一边为 10−x，可行范围为 0<x<10。', 'A=x(10−x)，A′=10−2x。驻点 x=5；二阶导数为 −2，面积在这个点前增后减。', '两端若允许退化，面积都为 0。'], '两边各 5 米，最大面积 25 平方米。']
+    ],
+    practice: [
+      q('球的体积 V=4πr³/3，dV/dt 应写成什么？', '4πr²·dr/dt', '4πr²', '4πr³·dr/dt', '先对 r 求导，再乘半径对 t 的变化率。', '这是 dV/dr。题目要求对时间求导。', 'r³ 求导以后，幂应降为 2。'),
+      q('周长为 24 米的长方形，一边 x，面积函数是哪一个？', 'x(12−x)', 'x(24−x)', 'x²', '两条相邻边的和为周长的一半，即 12。', '每条相邻边在周长里都出现两次。', '只有两边都等于 x 时才是 x²，这里需先保留变量。'),
+      q('要用导数找实际问题的最大值，为什么先写可行区间？', '它决定候选点与边界是否可用', '它保证导数处处为正', '求了导就可以忽略限制', '代数上解出的点可能不满足长度、数量或时间约束。', '导数的符号由函数决定，并不由写下区间保证。', '求导不改变题意中的限制，仍须检查可行性。')
+    ]
+  },
+  {
+    id: 'newton', title: '牛顿迭代法',
+    lead: '用切线猜下一个根。每一步都重新估计，而每次猜测都依赖起点。',
+    formula: ['xₙ₊₁=xₙ−f(xₙ)/f′(xₙ)，要求 f′(xₙ)≠0', '满足 xₙ₊₁ 的位置，是 xₙ 处切线与横轴的交点'],
+    read: '这是一种求近似根的算法。在简单根附近且函数充分光滑，合适的初值通常能快速收敛。换了初值，可能得到另一个根，也可能来回跳或停在无法相除的点。',
+    steps: [
+      ['在当前点写切线', '切线为 y=f(xₙ)+f′(xₙ)(x−xₙ)。用它作为原函数在当前附近的近似。'],
+      ['取切线与横轴的交点', '让 y=0 并解 x，得到 xₙ₊₁。若 f′(xₙ)=0，无法用这个公式走下一步。'],
+      ['重新在新点画切线', '对 f(x)=x²−2，取 x₀=1，得到 x₁=1.5，x₂=17/12≈1.4167，再迭代接近 √2。']
+    ],
+    examples: [
+      ['用切线估算 √2', '从 1 出发，前两步为什么会靠近 √2？', ['f(x)=x²−2，f′(x)=2x。每步可化成 xₙ₊₁=(xₙ+2/xₙ)/2。', 'x₀=1 得 x₁=3/2，再得 x₂=17/12。第二个估值已经很接近 1.4142。'], '两步结果是 1.5 与约 1.4167。', 'newton'],
+      ['观察迭代来回跳', 'f(x)=x³−2x+2，为什么从 0 出发不收敛？', ['f′(x)=3x²−2。在 0 处 f=2、f′=−2，所以 x₁=1。', '在 1 处 f=1、f′=1，所以 x₂=0。接下来的两步重复。'], '序列在 0 与 1 之间来回，两个点都不是根。']
+    ],
+    practice: [
+      q('牛顿法下一步选哪个点？', '当前点处的切线与横轴交点', '当前点处的法线与横轴交点', '当前点处函数值与横坐标相加', '把当前切线的 y 设为 0，就得到下一步位置。', '用的是切线斜率 f′(xₙ)，而非法线。', '要先算函数值除以斜率，再从当前值减掉。'),
+      q('对 f(x)=x²−2，从 x₀=2 出发，下一步是多少？', '1.5', '1', '2.5', 'f(2)=2，f′(2)=4，所以 2−2/4=1.5。', '从 2 减的是 2/4，不是 1。', '公式用减号，且这里函数值与斜率都为正。'),
+      q('若 f′(xₙ)=0 且 f(xₙ)≠0，该步怎么办？', '不能用更新式，应更换起点或方法', '把分母当作 1 继续', '已找到根', '切线是水平的，而且不在横轴上，找不到所需交点。', '替换分母会改变算法，不能代表这条切线的交点。', '找到根要求 f(xₙ)=0，题目明确说它不为 0。')
+    ]
+  }
+];
+
+const chartSpecs = {
+  tangent: {
+    bounds: [-0.6, 2.2, -1, 5],
+    curves: [['原函数 y=x²', x => x*x], ['x=1 处的切线', x => 2*x-1, true], ['h=1 的割线', x => 3*x-2, true]],
+    points: [[1,1], [2,4]],
+    note: '蓝线与两条直线相交于 (1,1)。割线的第二个点是 (2,4)。'
+  },
+  corner: {
+    bounds: [-1.7, 1.7, -0.35, 1.7],
+    curves: [['y=|x|', Math.abs]], points: [[0,0]],
+    note: '两边在原点相接。左边斜率 −1，右边斜率 1。'
+  },
+  linear: {
+    bounds: [0, 8, 0, 3.5],
+    curves: [['y=√x', Math.sqrt], ['x=4 处的切线', x => 2+(x-4)/4, true]], points: [[4,2]],
+    note: '基点是 (4,2)。切线与曲线在基点附近贴近，移远后差异变大。'
+  },
+  'mean-value': {
+    bounds: [-0.3, 2.3, -1, 5],
+    curves: [['y=x²', x => x*x], ['割线 y=2x', x => 2*x, true], ['切线 y=2x−1', x => 2*x-1, true]], points: [[0,0], [1,1], [2,4]],
+    note: '经过两端点的割线与经过 (1,1) 的切线平行。'
+  },
+  taylor: {
+    bounds: [-1.4, 1.4, -0.3, 4.4],
+    curves: [['y=eˣ', Math.exp], ['二次多项式 P₂', x => 1+x+x*x/2, true]], points: [[0,1]],
+    note: '两条曲线在 (0,1) 处相遇，靠近 0 时最贴近。'
+  },
+  cubic: {
+    bounds: [-2.2, 2.2, -4.3, 4.3],
+    curves: [['y=x³−3x', x => x*x*x-3*x]], points: [[-1,2], [1,-2]],
+    note: '(−1,2) 处由升转降，(1,−2) 处由降转升。'
+  },
+  inflection: {
+    bounds: [-1.7, 1.7, -4.4, 4.4],
+    curves: [['y=x³', x => x*x*x]], points: [[0,0]],
+    note: '曲线穿过原点时改变凹凸方向，但左右都保持上升。'
+  },
+  asymptote: {
+    bounds: [-5, 5, -6.1, 6.1],
+    curves: [['y=x+1/x', x => x+1/x, false, [[-5,-0.04],[0.04,5]]], ['斜渐近线 y=x', x => x, true]], points: [[-1,-2],[1,2]],
+    note: '远离原点时两支都贴近斜线，靠近 x=0 时函数值各自发散。'
+  },
+  newton: {
+    bounds: [0.25, 2.1, -2, 2.7],
+    curves: [['y=x²−2', x => x*x-2], ['x₀=1 处的切线', x => 2*x-3, true]], points: [[1,-1], [1.5,0]],
+    note: '第一条切线与横轴交在 x₁=1.5。下一步从这个横坐标重新画切线。'
+  }
+};
+
+const colors = ['#354fbc', '#a04f26', '#11745a'];
+let chartWatcher;
+
+function drawChart(canvas, spec) {
+  const width = Math.floor(canvas.clientWidth);
+  const height = Math.floor(canvas.clientHeight);
+  if (!width || !height) return;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width*scale;
+  canvas.height = height*scale;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const [xmin,xmax,ymin,ymax] = spec.bounds;
+  const pad = 15;
+  const xpx = x => pad+(x-xmin)*(width-2*pad)/(xmax-xmin);
+  const ypx = y => height-pad-(y-ymin)*(height-2*pad)/(ymax-ymin);
+  const axisX = Math.min(width-pad, Math.max(pad, xpx(0)));
+  const axisY = Math.min(height-pad, Math.max(pad, ypx(0)));
+  const segment = (x1,y1,x2,y2) => {
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+  };
+  ctx.strokeStyle = '#e5eaf4';
+  ctx.lineWidth = 1;
+  for (let fraction=0; fraction<=1; fraction+=0.2) {
+    const gx = pad+(width-2*pad)*fraction;
+    const gy = pad+(height-2*pad)*fraction;
+    segment(gx,pad,gx,height-pad);
+    segment(pad,gy,width-pad,gy);
+  }
+  ctx.strokeStyle = '#9eacc4';
+  segment(pad,axisY,width-pad,axisY);
+  segment(axisX,pad,axisX,height-pad);
+  ctx.fillStyle = '#526782';
+  ctx.font = '11px system-ui, sans-serif';
+  ctx.fillText('x',width-10,Math.max(12,axisY-3));
+  ctx.fillText('y',Math.min(width-22,axisX+4),10);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pad,pad,width-2*pad,height-2*pad);
+  ctx.clip();
+  spec.curves.forEach(([, f, dashed, ranges], index) => {
+    ctx.strokeStyle = colors[index];
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dashed ? [5,4] : []);
+    for (const [left,right] of ranges || [[xmin,xmax]]) {
+      ctx.beginPath();
+      for (let i=0; i<=180; i++) {
+        const x = left+(right-left)*i/180;
+        const y = f(x);
+        if (i===0) ctx.moveTo(xpx(x), ypx(y));
+        else ctx.lineTo(xpx(x), ypx(y));
+      }
+      ctx.stroke();
+    }
+  });
+  ctx.setLineDash([]);
+  for (const [x,y] of spec.points) {
+    ctx.fillStyle = '#3047a7';
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(xpx(x),ypx(y),4,0,2*Math.PI);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function watchChart(key) {
+  if (chartWatcher) chartWatcher.disconnect();
+  if (!key) return;
+  const canvas = document.getElementById('lesson-chart');
+  const draw = () => drawChart(canvas, chartSpecs[key]);
+  draw();
+  if (typeof ResizeObserver === 'function') {
+    chartWatcher = new ResizeObserver(draw);
+    chartWatcher.observe(canvas);
+  }
+}
+
+
+const groups = [
+  ['导数与微分', foundations],
+  ['中值定理与局部近似', theorems],
+  ['导数的应用', applications]
+];
+const lessons = groups.flatMap(([title, entries]) => entries.map(lesson => ({...lesson, group: title})));
+const bySlug = new Map(lessons.map(lesson => [lesson.id, lesson]));
+const storageKey = 'differentiation-classroom-solved-v1';
+const byId = id => document.getElementById(id);
+const main = byId('main');
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, symbol => (
+    {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[symbol]
+  ));
+}
+
+function q(prompt, correct, distractorA, distractorB, explanation, hintA, hintB) {
+  const answers = [
+    {text:correct, correct:true, feedback:explanation},
+    {text:distractorA, correct:false, feedback:hintA},
+    {text:distractorB, correct:false, feedback:hintB}
+  ];
+  let hash = 0;
+  for (const character of prompt) hash = (Math.imul(31,hash)+character.codePointAt(0))>>>0;
+  const rotation = hash%answers.length;
+  return {prompt, answers:[...answers.slice(rotation), ...answers.slice(0,rotation)]};
+}
+
+function readSaved() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    return value && typeof value === 'object' ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+const saved = readSaved();
+const sessions = new Map(lessons.map(lesson => {
+  const previous = Array.isArray(saved[lesson.id]) ? saved[lesson.id] : [];
+  const solved = new Set(previous.filter(index => Number.isInteger(index) && index>=0 && index<lesson.practice.length));
+  return [lesson.id, {guide:0, example:0, question:0, solved, answers:lesson.practice.map(() => ({choice:null, result:null}))}];
+}));
+let currentLesson;
+let session;
+
+function saveProgress() {
+  try {
+    const value = Object.fromEntries([...sessions].map(([id, state]) => [id, [...state.solved]]));
+    localStorage.setItem(storageKey,JSON.stringify(value));
+  } catch {
+    // A standalone file can still keep progress for the current visit.
+  }
+}
+
+function twoDigits(index) {
+  return String(index+1).padStart(2,'0');
+}
+
+function completed(lesson) {
+  return sessions.get(lesson.id).solved.size === lesson.practice.length;
+}
+
+function syncCourseProgress() {
+  const done = lessons.filter(completed).length;
+  byId('course-progress').textContent = `已完成 ${done} / ${lessons.length} 节`;
+}
+
+function renderMenus() {
+  const slugs = lessons.map(lesson => lesson.id);
+  byId('sidebar').innerHTML = '<a href="#overview" data-route="overview">课程总览</a>'+groups.map(([title, entries]) => (
+    `<p class="sidebar-title">${escapeHTML(title)}</p>`+
+    entries.map(lesson => `<a href="#${lesson.id}" data-route="${lesson.id}"><span class="nav-index" aria-hidden="true">${twoDigits(slugs.indexOf(lesson.id))}</span>${escapeHTML(lesson.title)}</a>`).join('')
+  )).join('');
+  byId('chapter-select').innerHTML = '<option value="overview">课程总览</option>'+groups.map(([title, entries]) => (
+    `<optgroup label="${escapeHTML(title)}">${entries.map(lesson => `<option value="${lesson.id}">${twoDigits(slugs.indexOf(lesson.id))}　${escapeHTML(lesson.title)}</option>`).join('')}</optgroup>`
+  )).join('');
+}
+
+function renderOverview() {
+  main.innerHTML = `
+    <section class="hero overview-hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">微积分 · 一元函数</p>
+        <h1 id="page-title" tabindex="-1">一元微分课堂</h1>
+        <p class="hero-copy">先看定义和公式，再跟着例题推导。每节都可以选例子，也有三道复练帮你确认自己能独立判断。</p>
+        <div class="actions">
+          <a class="primary" href="#derivative">从导数的定义开始</a>
+          <a class="secondary" href="#maclaurin">直接看麦克劳林展开</a>
+        </div>
+      </div>
+      <div class="hero-note">
+        <h2>一个导数能回答什么？</h2>
+        <p class="math">f(a+h) ≈ f(a) + f′(a)h</p>
+        <p>知道某一点的斜率，就能估计函数走一小步后到哪里。沿着这个想法，可以理解中值定理、泰勒展开和牛顿迭代。</p>
+      </div>
+    </section>
+    ${groups.map(([title, entries], groupIndex) => `
+      <section class="lesson-section" aria-labelledby="group-${groupIndex}">
+        <div class="section-heading"><h2 id="group-${groupIndex}">${escapeHTML(title)}</h2></div>
+        <div class="grid">${entries.map(lesson => {
+          const progress = sessions.get(lesson.id).solved.size;
+          return `<a class="course-card" href="#${lesson.id}">
+            <h3>${escapeHTML(lesson.title)}</h3><p>${escapeHTML(lesson.lead)}</p>
+            ${progress ? `<span class="card-progress">${completed(lesson)?'已完成':`已答对 ${progress}/${lesson.practice.length} 题`}</span>` : ''}
+          </a>`;
+        }).join('')}</div>
+      </section>`).join('')}`;
+}
+
+function formulaLines(lesson) {
+  if (lesson.id !== 'maclaurin') return lesson.formula.map(line => `<div>${escapeHTML(line)}</div>`).join('');
+  return `<div role="math" aria-label="${escapeHTML(lesson.formula[0])}">
+    <span class="formula-term" aria-hidden="true">f(x) = f(0)</span>
+    <span class="formula-term" aria-hidden="true">+ f′(0)x</span>
+    <span class="formula-term" aria-hidden="true">+ <span class="fraction"><span>f″(0)</span><span>2!</span></span>x²</span>
+    <span class="formula-term" aria-hidden="true">+ <span class="fraction"><span>f‴(0)</span><span>3!</span></span>x³</span>
+    <span class="formula-term" aria-hidden="true">+ R₃(x)</span>
+  </div><div>${escapeHTML(lesson.formula[1])}</div>`;
+}
+
+function renderLesson(lesson) {
+  const position = lessons.indexOf(lesson);
+  const previous = lessons[position-1];
+  const next = lessons[position+1];
+  main.innerHTML = `
+    <section class="hero lesson-hero" aria-labelledby="page-title">
+      <p class="eyebrow">${escapeHTML(lesson.group)} · 第 ${position+1} 节</p>
+      <h1 id="page-title" tabindex="-1">${escapeHTML(lesson.title)}</h1>
+      <p class="hero-copy">${escapeHTML(lesson.lead)}</p>
+    </section>
+    <section class="lesson-section" aria-labelledby="formula-title">
+      <div class="section-heading"><h2 id="formula-title">${lesson.id==='maclaurin'?'先看在 0 处的展开式':'先看定义与公式'}</h2></div>
+      <div class="panel formula-panel">
+        <div class="math formula-lines">${formulaLines(lesson)}</div>
+        <p>${escapeHTML(lesson.read)}</p>
+      </div>
+    </section>
+    <section id="guide" class="lesson-section" aria-labelledby="guide-title">
+      <div class="section-heading"><h2 id="guide-title">跟老师推一遍</h2></div>
+      <div class="panel split">
+        <div class="guide-controls" role="group" aria-label="讲解步骤">${lesson.steps.map(([title], index) => `<button type="button" data-guide="${index}" aria-pressed="false">${index+1}　${escapeHTML(title)}</button>`).join('')}</div>
+        <div class="guide-body">
+          <h3 id="guide-step-title"></h3><p id="guide-text"></p>
+          <div class="actions">
+            <button class="secondary" id="guide-next" type="button" data-action="guide-next">继续下一步</button>
+            <button class="primary" id="guide-to-examples" type="button" data-jump="examples" hidden>换一个例子</button>
+          </div>
+          <span id="guide-status" class="visually-hidden" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section id="examples" class="lesson-section" aria-labelledby="example-title">
+      <div class="section-heading"><h2 id="example-title">${lesson.id==='maclaurin'?'选函数，看它怎么展开':'选例子，看老师怎么解'}</h2></div>
+      <div class="panel examples-panel">
+        <div class="tabs" role="tablist" aria-label="可选例子">${lesson.examples.map(([title], index) => `<button id="example-tab-${index}" type="button" role="tab" aria-controls="worked" aria-selected="false" tabindex="-1" data-example="${index}">${escapeHTML(title)}</button>`).join('')}</div>
+        <div id="worked" class="worked" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+    <section id="practice" class="lesson-section" aria-labelledby="practice-title">
+      <div class="section-heading"><h2 id="practice-title">独立复练</h2><p>先想理由，再提交。答错会给提示，可以重新作答。</p></div>
+      <div class="panel quiz">
+        <div class="quiz-top">
+          <div class="quiz-nav" role="group" aria-label="复练题目">${lesson.practice.map((_, index) => `<button type="button" data-question="${index}">第 ${index+1} 题</button>`).join('')}</div>
+          <p class="lesson-progress" id="lesson-progress" aria-live="polite"></p>
+        </div>
+        <h3 id="question" tabindex="-1"></h3>
+        <div id="choices" class="choices" role="group" aria-labelledby="question"></div>
+        <div class="actions">
+          <button id="submit" class="primary" type="button" data-action="submit" disabled>提交答案</button>
+          <button id="quiz-next" class="secondary" type="button" data-action="quiz-next" hidden>下一题</button>
+          <button id="retry" class="secondary" type="button" data-action="retry" hidden>重新练习</button>
+        </div>
+        <p id="feedback" class="quiz-feedback" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+    <nav class="lesson-nav" aria-label="上一节与下一节">
+      ${previous ? `<a href="#${previous.id}">上一节 · ${escapeHTML(previous.title)}</a>` : '<a href="#overview">课程总览</a>'}
+      ${next ? `<a href="#${next.id}">下一节 · ${escapeHTML(next.title)}</a>` : '<a href="#overview">回到课程总览</a>'}
+    </nav>`;
+  setGuide(session.guide);
+  setExample(session.example);
+  setQuestion(session.question);
+}
+
+function setGuide(index, focus = false) {
+  const [title, text] = currentLesson.steps[index];
+  session.guide = index;
+  main.querySelectorAll('[data-guide]').forEach((button, i) => button.setAttribute('aria-pressed', i===index));
+  byId('guide-step-title').textContent = title;
+  byId('guide-text').textContent = text;
+  byId('guide-status').textContent = `第 ${index+1} 步。${title}。`;
+  const last = index===currentLesson.steps.length-1;
+  byId('guide-next').hidden = last;
+  byId('guide-to-examples').hidden = !last;
+  if (focus) (last ? byId('guide-to-examples') : byId('guide-next')).focus({preventScroll:true});
+}
+
+function setExample(index, focus = false) {
+  session.example = index;
+  const [title, prompt, steps, result, chartKey] = currentLesson.examples[index];
+  const worked = byId('worked');
+  const tabs = [...main.querySelectorAll('[data-example]')];
+  tabs.forEach((button, i) => {
+    button.setAttribute('aria-selected',i===index);
+    button.tabIndex = i===index ? 0 : -1;
+  });
+  worked.setAttribute('aria-labelledby',tabs[index].id);
+  const spec = chartSpecs[chartKey];
+  worked.innerHTML = `<div class="worked-columns${spec?' graph-on':''}">
+    <div><h3>${escapeHTML(prompt)}</h3>
+      <ol>${steps.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol>
+      <p class="worked-result"><strong>结论</strong>　${escapeHTML(result)}</p>
+    </div>
+    ${spec ? `<figure class="chart">
+      <canvas id="lesson-chart" role="img" aria-label="${escapeHTML(title)}示意图" aria-describedby="chart-caption"></canvas>
+      <figcaption id="chart-caption">${escapeHTML(spec.note)}<span class="legend-lines">${spec.curves.map(([label,, dashed], i) => `<span class="legend-item"><span class="legend-line${dashed?' dashed':''}" style="--curve-color:${colors[i]}" aria-hidden="true"></span>${escapeHTML(label)}</span>`).join('')}</span></figcaption>
+    </figure>` : ''}
+  </div>`;
+  watchChart(chartKey);
+  if (focus) tabs[index].focus();
+}
+
+function setQuestion(index, focus = false) {
+  session.question = index;
+  const question = currentLesson.practice[index];
+  byId('question').textContent = question.prompt;
+  main.querySelectorAll('[data-question]').forEach((button, i) => {
+    if (i===index) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+  byId('choices').innerHTML = question.answers.map((answer, i) => `<button type="button" class="choice" data-choice="${i}" aria-pressed="false"><span class="choice-letter" aria-hidden="true">${'ABC'[i]}</span><span>${escapeHTML(answer.text)}</span></button>`).join('');
+  syncQuestion();
+  if (focus) byId('question').focus({preventScroll:true});
+}
+
+function syncQuestion() {
+  const question = currentLesson.practice[session.question];
+  const state = session.answers[session.question];
+  main.querySelectorAll('[data-choice]').forEach((button, i) => {
+    const selected = state.choice===i;
+    button.setAttribute('aria-pressed',selected);
+    button.dataset.result = selected ? state.result || '' : '';
+  });
+  const feedback = byId('feedback');
+  feedback.dataset.state = state.result || '';
+  feedback.textContent = state.result ? (state.result==='correct'?'答对了。':'再试一次。')+question.answers[state.choice].feedback : '';
+  byId('submit').disabled = state.choice===null;
+  byId('quiz-next').hidden = state.result!=='correct' || session.question===currentLesson.practice.length-1;
+  byId('retry').hidden = session.solved.size===0 && session.answers.every(answer => !answer.result);
+  byId('lesson-progress').textContent = `答对 ${session.solved.size} / ${currentLesson.practice.length} 题`;
+}
+
+function submitAnswer() {
+  const state = session.answers[session.question];
+  if (state.choice===null) return;
+  const {correct} = currentLesson.practice[session.question].answers[state.choice];
+  state.result = correct ? 'correct' : 'wrong';
+  if (correct) session.solved.add(session.question);
+  saveProgress();
+  syncCourseProgress();
+  syncQuestion();
+}
+
+function retryPractice() {
+  session.solved.clear();
+  session.answers.forEach(answer => Object.assign(answer,{choice:null,result:null}));
+  saveProgress();
+  syncCourseProgress();
+  setQuestion(0,true);
+}
+
+function route(focus = false) {
+  const slug = location.hash.slice(1);
+  currentLesson = bySlug.get(slug);
+  session = currentLesson ? sessions.get(slug) : null;
+  document.title = currentLesson ? currentLesson.title+' · 一元微分课堂' : '一元微分课堂 · 微积分交互课程';
+  byId('chapter-select').value = currentLesson ? slug : 'overview';
+  byId('sidebar').querySelectorAll('[data-route]').forEach(link => {
+    if (link.dataset.route===(currentLesson ? slug : 'overview')) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  if (currentLesson) renderLesson(currentLesson);
+  else {
+    watchChart(null);
+    renderOverview();
+  }
+  syncCourseProgress();
+  window.scrollTo(0,0);
+  if (focus) byId('page-title').focus({preventScroll:true});
+}
+
+main.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || !currentLesson) return;
+  const {guide,example,question,choice,action,jump} = button.dataset;
+  if (guide!==undefined) setGuide(Number(guide));
+  if (example!==undefined) setExample(Number(example));
+  if (question!==undefined) setQuestion(Number(question),true);
+  if (choice!==undefined) {
+    const state = session.answers[session.question];
+    if (state.choice===Number(choice)) return;
+    state.choice = Number(choice);
+    state.result = null;
+    syncQuestion();
+  }
+  if (action==='guide-next') setGuide(session.guide+1,true);
+  if (action==='submit') submitAnswer();
+  if (action==='quiz-next') setQuestion(session.question+1,true);
+  if (action==='retry') retryPractice();
+  if (jump==='examples') {
+    byId('examples').scrollIntoView();
+    byId('example-tab-'+session.example).focus({preventScroll:true});
+  }
+});
+
+main.addEventListener('keydown', event => {
+  const tab = event.target.closest('[data-example]');
+  if (!tab) return;
+  const index = Number(tab.dataset.example);
+  const count = currentLesson.examples.length;
+  const destination = {ArrowRight:(index+1)%count, ArrowLeft:(index+count-1)%count, Home:0, End:count-1};
+  if (!Object.hasOwn(destination,event.key)) return;
+  event.preventDefault();
+  setExample(destination[event.key],true);
+});
+
+byId('skip').addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+});
+byId('chapter-select').addEventListener('change', event => {location.hash=event.target.value;});
+window.addEventListener('hashchange', () => route(true));
+renderMenus();
+route();
+
+</script>
+</body>
+</html>
